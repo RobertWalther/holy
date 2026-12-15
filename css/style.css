@@ -500,3 +500,37 @@ ul { list-style: none; }
     gap: 8px 20px;
   }
 }
+
+/* ── feiertage 2026/27 (läuft per data-until in main.js von selbst aus) ── */
+.hero__note {
+  justify-self: start;
+  font-family: var(--f-mono); font-weight: 600;
+  font-size: clamp(11px, 1.05vw, 13px); letter-spacing: -0.01em; line-height: 1.5;
+  padding-bottom: 3px; border-bottom: var(--border-accent);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.hero__note + .hero__bottom { margin-top: clamp(16px, 2vw, 28px); }
+
+.feiertage { container-type: inline-size; max-width: 560px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.fcal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2cqw; }
+.fweek { display: contents; }
+.fwd {
+  font-family: var(--f-mono); font-weight: 600;
+  font-size: 9px; letter-spacing: 0.12em; color: var(--grey);
+  padding-left: 1.4cqw;
+}
+.fday {
+  position: relative; aspect-ratio: 1; overflow: hidden;
+  background: var(--yellow); border-radius: 4px;
+  font-family: var(--f-mono); font-weight: 600;
+}
+.fday b { position: absolute; left: 1.5cqw; top: 0.7cqw; font-size: 5.4cqw; line-height: 1.1; letter-spacing: -0.04em; font-weight: 600; }
+.fday i { position: absolute; left: 1.6cqw; bottom: 1.3cqw; font-style: normal; font-size: 3.2cqw; line-height: 1; letter-spacing: -0.02em; }
+.fday--zu { background: #24583f; color: var(--white); }
+.furlaub { grid-column: span 6; aspect-ratio: auto; }
+.furlaub i { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 3.6cqw; }
+.fart { position: absolute; right: 1.2cqw; bottom: 1.2cqw; height: 44%; width: auto; }
+.fart--hat { height: 36%; bottom: 1.6cqw; right: 0.8cqw; transform: rotate(10deg); }
+.fart--flake { height: 34%; bottom: 1.8cqw; right: 1.6cqw; }
+.fart--fw { height: auto; width: 62%; right: -24%; top: -22%; bottom: auto; }
+.fart--glas { height: auto; width: 50%; right: 2%; top: 5%; bottom: auto; }

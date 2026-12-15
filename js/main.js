@@ -36,3 +36,10 @@ document.querySelectorAll('.js-mail').forEach(el => {
   el.href = 'mailto:' + addr;
   el.textContent = addr;
 });
+
+// ── befristete inhalte (z. b. feiertagskalender): nach data-until ausblenden ──
+const heute = new Date();
+const heuteIso = [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, '0'), String(heute.getDate()).padStart(2, '0')].join('-');
+document.querySelectorAll('[data-until]').forEach(el => {
+  if (heuteIso > el.dataset.until) el.remove();
+});
